@@ -5,6 +5,7 @@ DROP USER IF EXISTS bibliotheque_user;
 CREATE USER bibliotheque_user WITH PASSWORD 'biblio1234';
 
 -- Création de la base de données
+DROP DATABASE IF EXISTS bibliotheque;
 CREATE DATABASE bibliotheque
     WITH OWNER = bibliotheque_user
     ENCODING = 'UTF8'
