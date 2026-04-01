@@ -9,7 +9,7 @@ public class Membre {
     private String prenom;
     private String nom;
     private int id;
-    private float soldeAmende;
+    private Double soldeAmende;
     private List<Emprunt> empruntsEnCours; 
     private Date dateInscription;
 
@@ -20,11 +20,11 @@ public boolean peutEmprunter() {
 
 }
 
-public void ajouterAmende(float montant) {
+public void ajouterAmende(Double montant) {
     soldeAmende  += montant;
 }
 
-public void payerAmende(float montant) {
+public void payerAmende(Double montant) {
     soldeAmende -= montant;
 }
 
@@ -36,7 +36,7 @@ public Membre(int id, String nom, String prenom) {
     this.id = id;
     this.nom = nom;
     this.prenom = prenom;
-    this.soldeAmende = 0;
+    this.soldeAmende = 0.0;
     this.empruntsEnCours = new ArrayList<>();
     this.dateInscription = new Date();
 }
@@ -66,12 +66,12 @@ public Membre(int id, String nom, String prenom) {
         this.id = id;
     }
 
-    public float getSolde() {
+    public Double getSoldeAmendes() {
         return soldeAmende;
     }
 
-    public void setSolde(float solde) {
-        this.soldeAmende = solde;
+    public void setSoldeAmendes(Double soldeAmendes) {
+        this.soldeAmende = soldeAmendes;
     }
 
     public Date getDateInscription() {

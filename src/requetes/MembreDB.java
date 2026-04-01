@@ -18,7 +18,7 @@ public class MembreDB {
         PreparedStatement stmt = conn.prepareStatement(sql);
         stmt.setString(1, membre.getPrenom());
         stmt.setString(2, membre.getNom());  
-        stmt.setFloat(3, membre.getSoldeAmendes());
+        stmt.setDouble(3, membre.getSoldeAmendes());
         stmt.setDate(4, new java.sql.Date(membre.getDateInscription().getTime()));
         stmt.executeUpdate();
 
@@ -37,7 +37,7 @@ public static Membre findById(int id) throws SQLException {
             rslt.getString("nom"),
             rslt.getString("prenom")
         );
-        membre.setSoldeAmendes(rslt.getFloat("solde_amendes"));
+        membre.setSoldeAmendes(rslt.getDouble("solde_amendes"));
         return membre;
     }
     return null;
@@ -55,7 +55,7 @@ public static Membre findById(int id) throws SQLException {
                 rslt.getString("nom"),
                 rslt.getString("prenom")
             );
-            membre.setSoldeAmendes(rslt.getFloat("solde_amendes"));
+            membre.setSoldeAmendes(rslt.getDouble("solde_amendes"));
             membres.add(membre);
         }
         return membres;
@@ -67,16 +67,16 @@ public static void update(Membre membre) throws SQLException {
     PreparedStatement stmt = conn.prepareStatement(sql);
     stmt.setString(1, membre.getPrenom());
     stmt.setString(2, membre.getNom());
-    stmt.setFloat(3, membre.getSoldeAmendes());
+    stmt.setDouble(3, membre.getSoldeAmendes());
     stmt.setInt(4, membre.getId());
     stmt.executeUpdate();
  }
 // methode updateSoldeAmendes
-public static void updateSoldeAmendes(int membreId, float nouveauSolde) throws SQLException {
+public static void updateSoldeAmendes(int membreId, Double nouveauSolde) throws SQLException {
     Connection conn = DatabaseConnection.getInstance();
     String sql = "UPDATE membre SET solde_amendes = ? WHERE id = ?";
     PreparedStatement stmt = conn.prepareStatement(sql);
-    stmt.setFloat(1, nouveauSolde);
+    stmt.setDouble(1, nouveauSolde);
     stmt.setInt(2, membreId);
     stmt.executeUpdate();
 }
