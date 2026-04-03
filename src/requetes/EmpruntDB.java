@@ -1,6 +1,7 @@
 package requetes;
 
 import config.DatabaseConnection;
+import enums.EnumStatutEmprunt;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -8,7 +9,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import models.Emprunt;
-import enums.EnumStatutEmprunt;
 
 public class EmpruntDB {
 
@@ -20,7 +20,8 @@ public class EmpruntDB {
         stmt.setInt(2, emprunt.getExemplaireId());
         stmt.setDate(3, new java.sql.Date(emprunt.getDateEmprunt().getTime()));
         stmt.setDate(4, new java.sql.Date(emprunt.getDateRetourPrevue().getTime()));
-        stmt.setString(5, emprunt.getStatut().name());
+        stmt.setObject(5, emprunt.getStatut().name(), java.sql.Types.OTHER);
+        //stmt.setString(5, emprunt.getStatut().name());
         stmt.executeUpdate();
     }
 
