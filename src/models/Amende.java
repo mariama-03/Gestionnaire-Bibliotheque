@@ -53,7 +53,7 @@ public class Amende {
 
 
     //Tarif journalier de l'amende
-    public static final double TARIF_JOURNALIER = 500.0;
+    public static final double TARIF_JOURNALIER = 250.0;
     
 
     // Méthodes

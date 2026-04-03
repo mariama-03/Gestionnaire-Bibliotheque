@@ -124,6 +124,29 @@ public class AmendeDB {
 
     } 
     
+    public static void afficherAmendes(List<Amende> amendes) {
+        String separateur = "+-----+---------+---------------+-------------+-----------+";
+        String entete     = "| ID  | EMPRUNT | DATE EMISSION | MONTANT     | STATUT    |";
+
+        System.out.println("=== Liste des amendes ===");
+        System.out.println(separateur);
+        System.out.println(entete);
+        System.out.println(separateur);
+
+        for (Amende a : amendes) {
+            System.out.printf("| %-4d| %-8d| %-14s| %-12s| %-10s|%n",
+                a.getId(),
+                a.getEmpruntId(),
+                a.getDateEmission(),
+                a.getMontant() + " FCFA",
+                a.getStatut()
+            );
+        }
+        System.out.println(separateur);
+
+        System.out.println("Total : " + amendes.size() + " amende(s)");
+    }
+
     private static Amende construireAmende(ResultSet res) throws SQLException{
         return new Amende(  res.getInt("id"), 
                             res.getInt("emprunt_id"),

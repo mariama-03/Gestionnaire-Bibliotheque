@@ -78,9 +78,9 @@ public class TransactionDB {
     public static void afficherHistorique() throws SQLException {
         List<Transaction> transactions = findAll();
  
-        System.out.println("=== Historique des transactions ===");
+        System.out.println("\t\t=== Historique des transactions ===");
         System.out.printf("%-5s %-15s %-12s %-12s %-8s %s%n", "ID", "TYPE", "MONTANT", "DATE", "MOTIF", "DESCRIPTION");
-        System.out.println("-".repeat(75));
+        System.out.println("-".repeat(90));
  
         for (Transaction t : transactions) {
             System.out.printf("%-5d %-15s %-12.2f %-12s %-8s %s%n",
@@ -93,7 +93,7 @@ public class TransactionDB {
             );
         }
  
-        System.out.println("-".repeat(75));
+        System.out.println("-".repeat(90));
         System.out.println("Total : " + transactions.size() + " transaction(s)");
     }
 

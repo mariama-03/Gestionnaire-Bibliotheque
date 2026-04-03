@@ -73,7 +73,7 @@ public class GestionAmendes {
                                                         amende.getMontant(),
                                                         LocalDate.now(),
                                                         EnumTypeTransaction.AMENDE,
-                                                        "Paiement amende #" + amendeId + " - membre #" + membreId
+                                                        "Paiement amende #" + amendeId + " - " + membre.getPrenom() + " " + membre.getNom()
             );
 
             TransactionDB.save(transaction);
