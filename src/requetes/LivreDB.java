@@ -117,8 +117,7 @@ public class LivreDB {
     }
  
     public static void update(Livre livre) throws SQLException {
-        // CORRECTION : anneePublication -> annee_publication + suppression de auteur_id
-        // (auteur_id n'est pas dans ta table Livre) + setInt(5) pour le WHERE
+    
         String sql = "UPDATE Livre SET isbn = ?, titre = ?, genre = ?, annee_publication = ? WHERE id = ?";
  
         PreparedStatement stmt = DatabaseConnection.getInstance().prepareStatement(sql);

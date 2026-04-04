@@ -3,6 +3,5 @@
 public enum EnumEtatlivre {
     DISPONIBLE,
     EMPRUNTE,
-    RESERVE,
-    EN_REPARATION
+    ENDOMMAGE
 }

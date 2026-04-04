@@ -8,7 +8,6 @@ import java.util.ArrayList;
 public class AuteurDB {
  
     public static void save(Auteur auteur) throws SQLException {
-        // CORRECTION : parenthese fermante ajoutee apres biographie
         String sql = "INSERT INTO Auteur (nom, prenom, nationalite, biographie) VALUES (?, ?, ?, ?)";
  
         PreparedStatement stmt = DatabaseConnection.getInstance().prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
@@ -75,8 +74,6 @@ public class AuteurDB {
     }
  
     public static void update(Auteur auteur) throws SQLException {
-        // CORRECTION 1 : virgule en trop supprimee a la fin du SQL
-        // CORRECTION 2 : executeUpdate() au lieu de executeQuery()
         String sql = "UPDATE Auteur SET nom = ?, prenom = ?, nationalite = ?, biographie = ? WHERE id = ?";
  
         PreparedStatement stmt = DatabaseConnection.getInstance().prepareStatement(sql);

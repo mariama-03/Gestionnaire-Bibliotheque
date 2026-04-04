@@ -30,7 +30,6 @@ public class ExemplaireDB {
     }
  
     public static List<Exemplaire> findByLivre(int idlivre) throws SQLException {
-        // CORRECTION : idLivre -> livre_id (vrai nom SQL)
         String sql = "SELECT * FROM Exemplaire WHERE livre_id = ?";
  
         PreparedStatement stmt = DatabaseConnection.getInstance().prepareStatement(sql);
