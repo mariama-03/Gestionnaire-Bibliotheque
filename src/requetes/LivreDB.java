@@ -69,9 +69,8 @@ public class LivreDB {
     }
  
     public static List<Livre> findByAuteur(int auteur_id) throws SQLException {
-        String sql = "SELECT l.* FROM Livre l " +
-                     "JOIN est_auteur ea ON l.id = ea.livre_id " +
-                     "WHERE ea.auteur_id = ?";
+       String sql = "SELECT * FROM Livre WHERE id IN (SELECT livre_id FROM est_auteur WHERE auteur_id = ?)";
+
  
         PreparedStatement stmt = DatabaseConnection.getInstance().prepareStatement(sql);
         stmt.setInt(1, auteur_id);
