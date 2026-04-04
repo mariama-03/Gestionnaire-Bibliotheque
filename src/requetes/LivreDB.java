@@ -12,8 +12,7 @@ public class LivreDB {
         if (isbnExiste(livre.getIsbn())) {
             throw new SQLException("Erreur : ISBN deja existant -> " + livre.getIsbn());
         }
- 
-        // CORRECTION : anneePublication -> annee_publication (vrai nom de colonne SQL)
+
         String sql = "INSERT INTO Livre (isbn, titre, genre, annee_publication) VALUES (?, ?, ?, ?)";
  
         PreparedStatement stmt = DatabaseConnection.getInstance().prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
@@ -70,8 +69,6 @@ public class LivreDB {
     }
  
     public static List<Livre> findByAuteur(int auteur_id) throws SQLException {
-        // CORRECTION : ta table Livre n'a pas de colonne auteur_id
-        // On passe par la table de liaison est_auteur
         String sql = "SELECT l.* FROM Livre l " +
                      "JOIN est_auteur ea ON l.id = ea.livre_id " +
                      "WHERE ea.auteur_id = ?";
