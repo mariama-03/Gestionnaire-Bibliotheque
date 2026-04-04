@@ -1,6 +1,6 @@
- package enums;
+package enums;
  
-public enum EnumEtatlivre {
+public enum EnumEtatLivre {
     DISPONIBLE,
     EMPRUNTE,
     ENDOMMAGE

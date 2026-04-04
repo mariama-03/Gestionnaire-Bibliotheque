@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.ArrayList;
 import config.DatabaseConnection;
 import models.Exemplaire;
-import enums.EnumEtatlivre;
+import enums.EnumEtatLivre;
  
 public class ExemplaireDB {
  
@@ -41,7 +41,7 @@ public class ExemplaireDB {
  
         while (rs.next()) {
             int idex = rs.getInt("id");
-            EnumEtatlivre etatex = EnumEtatlivre.valueOf(rs.getString("etat"));
+            EnumEtatLivre etatex = EnumEtatLivre.valueOf(rs.getString("etat"));
             int annexeidex = rs.getInt("annexe_id");
             int idlivreex = rs.getInt("livre_id");
  
@@ -62,7 +62,7 @@ public class ExemplaireDB {
  
         while (rs.next()) {
             int idex = rs.getInt("id");
-            EnumEtatlivre etatex = EnumEtatlivre.valueOf(rs.getString("etat"));
+            EnumEtatLivre etatex = EnumEtatLivre.valueOf(rs.getString("etat"));
             int annexeidex = rs.getInt("annexe_id");
             int idLivreex = rs.getInt("livre_id");
  
@@ -87,7 +87,7 @@ public class ExemplaireDB {
         return total;
     }
  
-    public static void setEtat(int id_exemplaire, EnumEtatlivre nouvel_etat) throws SQLException {
+    public static void setEtat(int id_exemplaire, EnumEtatLivre nouvel_etat) throws SQLException {
         String sql = "UPDATE Exemplaire SET etat = ?::enum_etat_livre WHERE id = ?";
  
         PreparedStatement stmt = DatabaseConnection.getInstance().prepareStatement(sql);

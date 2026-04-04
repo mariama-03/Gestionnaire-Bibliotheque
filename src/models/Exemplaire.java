@@ -1,21 +1,21 @@
 package models;
-import enums.EnumEtatlivre;
+import enums.EnumEtatLivre;
 
 
 public class Exemplaire {
     private int id;
-    private EnumEtatlivre etat;
+    private EnumEtatLivre etat;
     private int idlivre;
     private int annexeid;
 
-    public Exemplaire(int id, EnumEtatlivre etat, int idlivre, int annexeid){
+    public Exemplaire(int id, EnumEtatLivre etat, int idlivre, int annexeid){
         this.id = id;
         this.etat = etat;
         this.idlivre = idlivre;
         this.annexeid = annexeid;
     } 
 
-    public Exemplaire(EnumEtatlivre etat, int idlivre, int annexeid) {
+    public Exemplaire(EnumEtatLivre etat, int idlivre, int annexeid) {
         this.etat     = etat;
         this.idlivre  = idlivre;
         this.annexeid = annexeid;
@@ -27,7 +27,7 @@ public class Exemplaire {
     public void setId(int id){
         this.id = id;
     }
-    public EnumEtatlivre getEtat(){
+    public EnumEtatLivre getEtat(){
         return etat;
     }
 
@@ -44,10 +44,10 @@ public class Exemplaire {
     }
 
     public boolean estDisponible() {
-        return this.etat == EnumEtatlivre.DISPONIBLE;
+        return this.etat == EnumEtatLivre.DISPONIBLE;
     }
 
-    public void setEtat(EnumEtatlivre nouveletat){
+    public void setEtat(EnumEtatLivre nouveletat){
         this.etat = nouveletat;
     }
 
