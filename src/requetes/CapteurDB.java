@@ -58,6 +58,42 @@ public class CapteurDB {
         }
     }
 
+    // Insère un nouveau capteur en BDD et retourne l'objet avec son id généré
+    public static CapteurEnvironnement insert(int annexeId, String type,
+                                              double valeurActuelle,
+                                              double seuilMin, double seuilMax) throws SQLException {
+        Connection conn = DatabaseConnection.getInstance();
+        String sql = "INSERT INTO capteur_environnement (annexe_id, type, valeur_actuelle, seuil_min, seuil_max) " +
+                     "VALUES (?, ?, ?, ?, ?)";
+        try (PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            ps.setInt(1, annexeId);
+            ps.setString(2, type.toUpperCase());
+            ps.setDouble(3, valeurActuelle);
+            ps.setDouble(4, seuilMin);
+            ps.setDouble(5, seuilMax);
+            ps.executeUpdate();
+
+            try (ResultSet keys = ps.getGeneratedKeys()) {
+                if (keys.next()) {
+                    int idGenere = keys.getInt(1);
+                    return new CapteurEnvironnement(idGenere, annexeId, type.toUpperCase(),
+                                                    valeurActuelle, seuilMin, seuilMax);
+                }
+            }
+        }
+        throw new SQLException("Échec de l'insertion : aucun id généré.");
+    }
+
+    // Supprime un capteur par son id
+    public static void delete(int capteurId) throws SQLException {
+        Connection conn = DatabaseConnection.getInstance();
+        try (PreparedStatement ps = conn.prepareStatement(
+                "DELETE FROM capteur_environnement WHERE id = ?")) {
+            ps.setInt(1, capteurId);
+            ps.executeUpdate();
+        }
+    }
+
     // Retourne les capteurs dont la valeur est hors limites
     public static List<CapteurEnvironnement> findHorsLimite() throws SQLException {
         List<CapteurEnvironnement> liste = new ArrayList<>();
