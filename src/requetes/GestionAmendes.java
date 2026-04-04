@@ -6,8 +6,8 @@ import java.sql.*;
 import java.time.LocalDate;
 import models.Amende;
 import models.Caisse;
-import models.Transaction;
 import models.Membre;
+import models.Transaction;
 
 public class GestionAmendes {
     public static Amende genererAmende(int empruntId, int joursRetard)throws SQLException{
@@ -57,12 +57,12 @@ public class GestionAmendes {
 
 
             // Mettre a jour le solde d'amendes du membre
-            Membre membre = Membre.findById(membreId);
+            Membre membre = MembreDB.findById(membreId);
             if(membre == null){
                 throw new IllegalStateException("Le membre avec l'id" + membreId + "n'existe pas.");
             } 
 
-            double nouveauSolde = membre.getSoldeAmende() - amende.getMontant();
+            double nouveauSolde = membre.getSoldeAmendes() - amende.getMontant();
 
             MembreDB.updateSoldeAmendes(membreId, nouveauSolde);
 
@@ -85,7 +85,7 @@ public class GestionAmendes {
             System.out.println("Amende #" + amendeId + " : PAYEE");
             System.out.println("Caisse créditée de : " + amende.getMontant() + " FCFA");
 
-        } catch (Exception e) {
+        } catch (SQLException e) {
             connection.rollback();
             System.out.println("Erreur - Paiement annulé : " + e.getMessage());
             throw new SQLException("Echec du paiement. Annulation de toutes les modifications");

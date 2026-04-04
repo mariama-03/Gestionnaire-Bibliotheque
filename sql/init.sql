@@ -15,7 +15,8 @@ CREATE DATABASE bibliotheque
 
 -- Accorder tous les privilèges sur la base de données à l'utilisateur
 GRANT ALL PRIVILEGES ON DATABASE bibliotheque TO bibliotheque_user;
-
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO bibliotheque_user;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO bibliotheque_user;
 -- Se connecter à la base de données bibliotheque
 \c bibliotheque bibliotheque_user
 
