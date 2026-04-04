@@ -44,17 +44,30 @@ public class LivraisonDB {
     }
 
     // Finaliser une livraison
-    public static void finaliser(int id) {
-        String sql = "UPDATE livraison SET statut = 'TERMINEE' WHERE id = ?";
-        try {
-            Connection conn = DatabaseConnection.getInstance();
-            PreparedStatement ps = conn.prepareStatement(sql);
-            ps.setInt(1, id);
-            ps.executeUpdate();
-        } catch (Exception e) {
-            System.out.println("Erreur finaliser livraison : " + e.getMessage());
+   // Finaliser une livraison
+public static void finaliser(int id) {
+    String sql = "UPDATE livraison SET statut = 'TERMINEE' WHERE id = ?";
+    try {
+        Connection conn = DatabaseConnection.getInstance();
+        PreparedStatement ps = conn.prepareStatement(sql);
+        ps.setInt(1, id);
+        ps.executeUpdate();
+
+        // Mettre à jour l'annexe de chaque exemplaire livré
+        String sqlExemplaires = "SELECT le.exemplaire_id, l.annexe_arrivee_id FROM livraison_exemplaire le JOIN livraison l ON l.id = le.livraison_id WHERE le.livraison_id = ?";
+        PreparedStatement ps2 = conn.prepareStatement(sqlExemplaires);
+        ps2.setInt(1, id);
+        ResultSet rs = ps2.executeQuery();
+        while (rs.next()) {
+            int exemplaireId = rs.getInt("exemplaire_id");
+            int nouvelleAnnexeId = rs.getInt("annexe_arrivee_id");
+            ExemplaireDB.updateAnnexe(exemplaireId, nouvelleAnnexeId);
         }
+
+    } catch (Exception e) {
+        System.out.println("Erreur finaliser livraison : " + e.getMessage());
     }
+}
 
     // Récupérer les livraisons par véhicule
     public static List<Livraison> findByVehicule(int vehiculeId) {
