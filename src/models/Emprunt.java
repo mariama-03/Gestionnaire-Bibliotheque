@@ -1,23 +1,25 @@
 package models;
-import java.util.Date;
 import enums.EnumStatutEmprunt;
-
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 
 public class Emprunt {
     private int id;
     private int membreId;
     private int exemplaireId;
-    private Date dateEmprunt;
-    private Date dateRetourPrevue;
-    private Date dateRetourEffective;
+    private LocalDate DateEmprunt;
+    private LocalDate DateRetourPrevue;
+    private LocalDate DateRetourEffective;
     private EnumStatutEmprunt statut;
 
-    public Emprunt(int id, int membreId, int exemplaireId, Date dateEmprunt, Date dateRetourPrevue) {
+    private final int NOMBRE_JOURS_EMPRUNT = 15;
+
+    public Emprunt(int id, int membreId, int exemplaireId) {
         this.id = id;
         this.membreId = membreId;
         this.exemplaireId = exemplaireId;
-        this.dateEmprunt = dateEmprunt;
-        this.dateRetourPrevue = dateRetourPrevue;
+        this.DateEmprunt = LocalDate.now();
+        this.DateRetourPrevue = DateEmprunt.plusDays(NOMBRE_JOURS_EMPRUNT);
         this.statut = EnumStatutEmprunt.EN_COURS;
     }
 
@@ -47,28 +49,28 @@ public class Emprunt {
         this.exemplaireId = exemplaireId;
     }
 
-    public Date getDateEmprunt() {
-        return dateEmprunt;
+    public LocalDate getDateEmprunt() {
+        return DateEmprunt;
     }
 
-    public void setDateEmprunt(Date dateEmprunt) {
-        this.dateEmprunt = dateEmprunt;
+    public void setDateEmprunt(LocalDate DateEmprunt) {
+        this.DateEmprunt = DateEmprunt;
     }
 
-    public Date getDateRetourPrevue() {
-        return dateRetourPrevue;
+    public LocalDate getDateRetourPrevue() {
+        return DateRetourPrevue;
     }
 
-    public void setDateRetourPrevue(Date dateRetourPrevue) {
-        this.dateRetourPrevue = dateRetourPrevue;
+    public void setDateRetourPrevue(LocalDate DateRetourPrevue) {
+        this.DateRetourPrevue = DateRetourPrevue;
     }
 
-    public Date getDateRetourEffective() {
-        return dateRetourEffective;
+    public LocalDate getDateRetourEffective() {
+        return DateRetourEffective;
     }
 
-    public void setDateRetourEffective(Date dateRetourEffective) {
-        this.dateRetourEffective = dateRetourEffective;
+    public void setDateRetourEffective(LocalDate DateRetourEffective) {
+        this.DateRetourEffective = DateRetourEffective;
     }
 
     public EnumStatutEmprunt getStatut() {
@@ -81,29 +83,39 @@ public class Emprunt {
     
     public boolean estEnRetard() {
         if (statut == EnumStatutEmprunt.EN_COURS) {
-            Date aujourdHui = new Date();
-            return aujourdHui.after(dateRetourPrevue);
+            LocalDate aujourdHui = LocalDate.now();
+            return aujourdHui.isAfter(DateRetourPrevue);
         }
         return false;
     }   
 
     public int calculerJoursRetard() {
         if (estEnRetard()) {
-            Date aujourdHui = new Date();
-            long temps = aujourdHui.getTime() - dateRetourPrevue.getTime();
-            return (int) (temps / (1000 * 60 * 60 * 24)); // Convertir en jours
+            LocalDate aujourdHui = LocalDate.now();
+            long temps = ChronoUnit.DAYS.between(DateRetourPrevue, aujourdHui);
+            return (int) temps;
         }
         return 0;
     }
 
-    public void retour(Date dateRetour) {
-        this.dateRetourEffective = dateRetour;
+    public void retour(LocalDate DateRetour) {
+        this.DateRetourEffective = DateRetour;
         this.statut = EnumStatutEmprunt.TERMINE;
     }
 
     @Override
-    public String toString() {
-        return super.toString();
+    public String toString(){
+        return """
+                Emprunt{
+                    id = %s,
+                    membreId = %s,
+                    exemplaireId = %s,
+                    dateEmprunt = %s,
+                    dateRetourPrevue = %s,
+                    dateRetourEffective = %s,
+                    statut = %s
+                }
+       """.formatted(this.id, this.membreId, this.exemplaireId, this.DateEmprunt, this.DateRetourPrevue, this.DateRetourEffective, this.statut);
     }
 
 }

@@ -1,6 +1,8 @@
 import config.DatabaseConnection;
+import enums.*;
 import java.sql.SQLException;
-import java.util.List;
+import java.time.LocalDate;
+import java.util.Date;
 import models.*;
 import requetes.*;
 public class Main {
@@ -73,21 +75,76 @@ public class Main {
                 // }
 
                 // Exemplaires DISPONIBLES
-                List <Exemplaire> exemplairesDispo = ExemplaireDB.findDisponible(14);
-                for(Exemplaire ex : exemplairesDispo){
-                    System.out.println(ex);
-                }
+                // List <Exemplaire> exemplairesDispo = ExemplaireDB.findDisponible(14);
+                // for(Exemplaire ex : exemplairesDispo){
+                    // System.out.println(ex);
+                // }
 
                 // Changer l'état
                 // ExemplaireDB.setEtat(28, EnumEtatLivre.EMPRUNTE);
 
                 // Changer l'annexe
-                ExemplaireDB.updateAnnexe(28, 3);
+                // ExemplaireDB.updateAnnexe(28, 3);
 
                 // Compter par livre
-                System.out.println(ExemplaireDB.countByLivre(14));
+                // System.out.println(ExemplaireDB.countByLivre(14));
 
 
+
+        // Tests de M2 Emprunts
+            // 2.1 MembreDB
+                // Ajouter un membre
+                // MembreDB.save(new Membre(0, "Niang", "Omar"));
+
+                // Lecture d'un membre par son id
+                // Membre membre = MembreDB.findById(11);
+                // System.out.println(membre);
+
+                // Lister tous les membres
+                // List <Membre> membres = MembreDB.findAll();
+                // for(Membre m : membres){
+                //     System.out.println(m);
+                // }
+
+                // Vérifier peut emprunter
+                // System.out.println(membre.peutEmprunter());
+
+                // Mettre à jour le solde 
+                // MembreDB.updateSoldeAmendes(11, 1000.0);
+
+                // Modifier le membre
+                // membre.setNom("Asuna");
+                // MembreDB.update(membre);
+
+
+            // 2.2. EmpruntDB
+                // Créer un emprunt valide
+                Emprunt emprunt = new Emprunt(11, 11, 27); 
+                // EmpruntDB.save(emprunt);
+
+                // Lister les emprunts d'un membre
+                // List <Emprunt> emprunts = EmpruntDB.findByMembre(11);
+                // for(Emprunt m : emprunts){
+                    // System.out.println(m);
+                // }
+
+
+                // Emprunts en cours 
+                // List <Emprunt> empruntsEnCours = EmpruntDB.findEnCours();
+                // for(Emprunt m : empruntsEnCours){
+                    // System.out.println(m);
+                // }
+
+                // Vérifier retard
+                // System.out.println(emprunt.estEnRetard());
+
+                // Calculer jours de retard
+                // System.out.println(emprunt.calculerJoursRetard());
+
+                // retourner un exemplaire 
+                emprunt.retour(LocalDate.now());
+                EmpruntDB.retourner(11, new Date());
+                ExemplaireDB.setEtat(emprunt.getExemplaireId(), EnumEtatLivre.DISPONIBLE);
         } 
         
         catch (SQLException e) {
