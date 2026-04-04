@@ -7,16 +7,14 @@ public class Livre{
     private String titre;
     private String genre;
     private int anneePublication;
-    private int auteur_id;
 
-    public Livre(String isbn, String titre, String genre, int anneePublication, int auteur_id) {
+    public Livre(String isbn, String titre, String genre, int anneePublication) {
         this.isbn             = isbn;
         this.titre            = titre;
         this.genre            = genre;
         this.anneePublication = anneePublication;
-        this.auteur_id = auteur_id;
     } 
-    public Livre(int id, String isbn, String titre, String genre, int anneePublication, int auteur_id) {
+    public Livre(int id, String isbn, String titre, String genre, int anneePublication) {
         this.id = id;
         this.anneePublication = anneePublication;
         this.isbn = isbn;
@@ -64,19 +62,13 @@ public class Livre{
         this.genre = genre;
     }
     
-    public int getAuteurId(){
-        return auteur_id;
-    }
-    public void setAuteurId(int auteur_id){
-        this.auteur_id = auteur_id;
-    } 
 
     public int getNombreExemplaires() throws java.sql.SQLException {
         return requetes.ExemplaireDB.countByLivre(this.id);
     }
 
     public String toString(){
-        return String.format("[Livre #%d] \"%s\" (ISBN: %s, %d) - auteur_id:%d",id, titre, isbn, anneePublication, auteur_id);
+        return String.format("[Livre #%d] \"%s\" (ISBN: %s, %d)",id, titre, isbn, anneePublication);
 
     }
     
