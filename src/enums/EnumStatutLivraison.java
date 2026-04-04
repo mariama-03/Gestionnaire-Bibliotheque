@@ -1,6 +1,6 @@
-
 package enums;
+
 public enum EnumStatutLivraison {
-    BON_ETAT,
+    EN_COURS,
     TERMINEE
 }

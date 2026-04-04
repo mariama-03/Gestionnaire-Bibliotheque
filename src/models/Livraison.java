@@ -6,54 +6,53 @@ import java.time.LocalDate;
 public class Livraison {
 
     private int id;
-    private Vehicule vehicule;
-    private Annexe annexeDepart;
-    private Annexe annexeArrivee;
+    private int vehiculeId;
+    private int annexeDepartId;
+    private int annexeArriveeId;
     private LocalDate dateDepart;
     private LocalDate dateRetourPrevue;
     private EnumStatutLivraison statut;
 
     // Constructeur
-    public Livraison(int id, Vehicule vehicule, Annexe annexeDepart, Annexe annexeArrivee, LocalDate dateRetourPrevue) {
+    public Livraison(int id, int vehiculeId, int annexeDepartId, int annexeArriveeId, LocalDate dateRetourPrevue) {
         this.id = id;
-        this.vehicule = vehicule;
-        this.annexeDepart = annexeDepart;
-        this.annexeArrivee = annexeArrivee;
+        this.vehiculeId = vehiculeId;
+        this.annexeDepartId = annexeDepartId;
+        this.annexeArriveeId = annexeArriveeId;
         this.dateRetourPrevue = dateRetourPrevue;
-        this.statut = EnumStatutLivraison.BON_ETAT;
+        this.statut = EnumStatutLivraison.EN_COURS;
     }
 
     // Getters
     public int getId() { return id; }
-    public Vehicule getVehicule() { return vehicule; }
-    public Annexe getAnnexeDepart() { return annexeDepart; }
-    public Annexe getAnnexeArrivee() { return annexeArrivee; }
+    public int getVehiculeId() { return vehiculeId; }
+    public int getAnnexeDepartId() { return annexeDepartId; }
+    public int getAnnexeArriveeId() { return annexeArriveeId; }
     public LocalDate getDateDepart() { return dateDepart; }
     public LocalDate getDateRetourPrevue() { return dateRetourPrevue; }
     public EnumStatutLivraison getStatut() { return statut; }
 
-    // Méthodes demandées
+    // Méthodes
     public void demarrer() {
         this.dateDepart = LocalDate.now();
-        this.vehicule.depart();
+        this.statut = EnumStatutLivraison.EN_COURS;
     }
 
     public void finaliser() {
         this.statut = EnumStatutLivraison.TERMINEE;
-        this.vehicule.arrivee();
     }
 
     public boolean estEnRetard() {
-        return LocalDate.now().isAfter(dateRetourPrevue) 
+        return LocalDate.now().isAfter(dateRetourPrevue)
                && statut != EnumStatutLivraison.TERMINEE;
     }
 
     @Override
     public String toString() {
-        return "Livraison [id=" + id 
-                + ", vehicule=" + vehicule.getImmatriculation()
-                + ", depart=" + annexeDepart.getNom()
-                + ", arrivee=" + annexeArrivee.getNom()
+        return "Livraison [id=" + id
+                + ", vehiculeId=" + vehiculeId
+                + ", annexeDepartId=" + annexeDepartId
+                + ", annexeArriveeId=" + annexeArriveeId
                 + ", statut=" + statut + "]";
     }
 }

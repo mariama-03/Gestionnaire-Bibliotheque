@@ -1,7 +1,7 @@
 package models;
+
 public class Annexe {
 
-    // Les attributs
     private int id;
     private String nom;
     private String adresse;
@@ -14,24 +14,20 @@ public class Annexe {
     }
 
     // Getters
-    public int getId() {
-        return id;
+    public int getId() { return id; }
+    public String getNom() { return nom; }
+    public String getAdresse() { return adresse; }
+
+    // Méthode manquante : getExemplairesDisponibles()
+    public int getExemplairesDisponibles(int nbDisponibles) {
+        return nbDisponibles;
     }
 
-    public String getNom() {
-        return nom;
+    // Méthode corrigée : getNombreExemplaires()
+    public int getNombreExemplaires(int total) {
+        return total;
     }
 
-    public String getAdresse() {
-        return adresse;
-    }
-
-    // Méthodes demandées
-    public int getNombreExemplaires(int count) {
-        return count;
-    }
-
-    // Affichage
     @Override
     public String toString() {
         return "Annexe [id=" + id + ", nom=" + nom + ", adresse=" + adresse + "]";

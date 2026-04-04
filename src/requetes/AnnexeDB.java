@@ -11,21 +11,12 @@ import java.util.List;
 
 public class AnnexeDB {
 
-    private Connection conn;
-
-   public AnnexeDB() {
-    try {
-        this.conn = DatabaseConnection.getInstance();
-    } catch (Exception e) {
-        System.out.println("Erreur connexion : " + e.getMessage());
-    }
-}
-
     // Récupérer toutes les annexes
-    public List<Annexe> findAll() {
+    public static List<Annexe> findAll() {
         List<Annexe> annexes = new ArrayList<>();
         String sql = "SELECT * FROM annexe";
         try {
+            Connection conn = DatabaseConnection.getInstance();
             PreparedStatement ps = conn.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
@@ -43,9 +34,10 @@ public class AnnexeDB {
     }
 
     // Récupérer une annexe par son id
-    public Annexe findById(int id) {
+    public static Annexe findById(int id) {
         String sql = "SELECT * FROM annexe WHERE id = ?";
         try {
+            Connection conn = DatabaseConnection.getInstance();
             PreparedStatement ps = conn.prepareStatement(sql);
             ps.setInt(1, id);
             ResultSet rs = ps.executeQuery();
@@ -63,9 +55,10 @@ public class AnnexeDB {
     }
 
     // Récupérer le nombre d'exemplaires disponibles dans une annexe
-    public int getExemplairesDisponibles(int annexeId) {
+    public static int getExemplairesDisponibles(int annexeId) {
         String sql = "SELECT COUNT(*) FROM exemplaire WHERE annexe_id = ? AND etat = 'DISPONIBLE'";
         try {
+            Connection conn = DatabaseConnection.getInstance();
             PreparedStatement ps = conn.prepareStatement(sql);
             ps.setInt(1, annexeId);
             ResultSet rs = ps.executeQuery();

@@ -12,20 +12,11 @@ import java.util.List;
 
 public class VehiculeDB {
 
-    private Connection conn;
-
-    public VehiculeDB() {
-        try {
-            this.conn = DatabaseConnection.getInstance();
-        } catch (Exception e) {
-            System.out.println("Erreur connexion : " + e.getMessage());
-        }
-    }
-
     // Ajouter un véhicule
-    public void save(Vehicule v) {
+    public static void save(Vehicule v) {
         String sql = "INSERT INTO vehicule (immatriculation, capacite, etat) VALUES (?, ?, ?)";
         try {
+            Connection conn = DatabaseConnection.getInstance();
             PreparedStatement ps = conn.prepareStatement(sql);
             ps.setString(1, v.getImmatriculation());
             ps.setInt(2, v.getCapacite());
@@ -37,10 +28,11 @@ public class VehiculeDB {
     }
 
     // Récupérer tous les véhicules
-    public List<Vehicule> findAll() {
+    public static List<Vehicule> findAll() {
         List<Vehicule> vehicules = new ArrayList<>();
         String sql = "SELECT * FROM vehicule";
         try {
+            Connection conn = DatabaseConnection.getInstance();
             PreparedStatement ps = conn.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
@@ -58,10 +50,11 @@ public class VehiculeDB {
     }
 
     // Récupérer les véhicules disponibles
-    public List<Vehicule> findDisponibles() {
+    public static List<Vehicule> findDisponibles() {
         List<Vehicule> vehicules = new ArrayList<>();
         String sql = "SELECT * FROM vehicule WHERE etat = 'DISPONIBLE'";
         try {
+            Connection conn = DatabaseConnection.getInstance();
             PreparedStatement ps = conn.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
@@ -79,9 +72,10 @@ public class VehiculeDB {
     }
 
     // Changer l'état d'un véhicule
-    public void setEtat(int id, EnumEtatVoiture etat) {
+    public static void setEtat(int id, EnumEtatVoiture etat) {
         String sql = "UPDATE vehicule SET etat = ? WHERE id = ?";
         try {
+            Connection conn = DatabaseConnection.getInstance();
             PreparedStatement ps = conn.prepareStatement(sql);
             ps.setString(1, etat.name());
             ps.setInt(2, id);

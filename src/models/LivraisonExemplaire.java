@@ -5,30 +5,27 @@ import enums.EnumEtatReception;
 public class LivraisonExemplaire {
 
     private int id;
-    private Livraison livraison;
+    private int livraisonId;
     private int exemplaireId;
     private EnumEtatReception etatReception;
-    private boolean recu;
 
     // Constructeur
-    public LivraisonExemplaire(int id, Livraison livraison, int exemplaireId) {
+    public LivraisonExemplaire(int id, int livraisonId, int exemplaireId) {
         this.id = id;
-        this.livraison = livraison;
+        this.livraisonId = livraisonId;
         this.exemplaireId = exemplaireId;
-        this.recu = false;
         this.etatReception = EnumEtatReception.BON_ETAT;
     }
 
     // Getters
     public int getId() { return id; }
-    public Livraison getLivraison() { return livraison; }
+    public int getLivraisonId() { return livraisonId; }
     public int getExemplaireId() { return exemplaireId; }
     public EnumEtatReception getEtatReception() { return etatReception; }
-    public boolean isRecu() { return recu; }
 
-    // Méthodes demandées
+    // Méthodes
     public void marquerRecu() {
-        this.recu = true;
+        this.etatReception = EnumEtatReception.BON_ETAT;
     }
 
     public void marquerEndommage() {
@@ -37,9 +34,9 @@ public class LivraisonExemplaire {
 
     @Override
     public String toString() {
-        return "LivraisonExemplaire [id=" + id 
+        return "LivraisonExemplaire [id=" + id
+                + ", livraisonId=" + livraisonId
                 + ", exemplaireId=" + exemplaireId
-                + ", recu=" + recu
-                + ", etat=" + etatReception + "]";
+                + ", etatReception=" + etatReception + "]";
     }
 }
