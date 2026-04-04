@@ -1,10 +1,10 @@
 package requetes;
-import java.sql.*;
-import java.util.List;
-import java.util.ArrayList;
 import config.DatabaseConnection;
-import models.Exemplaire;
 import enums.EnumEtatLivre;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import models.Exemplaire;
  
 public class ExemplaireDB {
  
@@ -110,5 +110,7 @@ public class ExemplaireDB {
  
         stmt.executeUpdate();
         stmt.close();
+
+        System.out.println("Annexe mis à jour avec succès!");
     }
 }

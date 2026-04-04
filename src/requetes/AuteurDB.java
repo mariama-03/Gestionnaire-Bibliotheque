@@ -1,13 +1,18 @@
 package requetes;
 import config.DatabaseConnection;
-import models.Auteur;
 import java.sql.*;
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
+import models.Auteur;
  
 public class AuteurDB {
  
     public static void save(Auteur auteur) throws SQLException {
+
+        if(auteurExiste(auteur)){
+            throw new SQLException("L'auteur existe déjà" + auteur);
+        }
+
         String sql = "INSERT INTO Auteur (nom, prenom, nationalite, biographie) VALUES (?, ?, ?, ?)";
  
         PreparedStatement stmt = DatabaseConnection.getInstance().prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
@@ -28,6 +33,25 @@ public class AuteurDB {
         System.out.println("Auteur enregistre avec succes!");
     }
  
+    public static boolean auteurExiste(Auteur auteur) throws SQLException{
+        String sql = "SELECT COUNT(*) FROM auteur WHERE nom = ? AND prenom = ? AND nationalite = ?";
+
+        PreparedStatement stmt = DatabaseConnection.getInstance().prepareStatement(sql);
+
+        stmt.setString(1,auteur.getNom());
+        stmt.setString(2,auteur.getPrenom());
+        stmt.setString(3,auteur.getNationalite());
+
+        ResultSet rs = stmt.executeQuery();
+        int total = 0;
+        if (rs.next()) {
+            total = rs.getInt(1);
+        }
+ 
+        stmt.close();
+        return total > 0;
+    }
+
     public static Auteur findById(int id) throws SQLException {
         String sql = "SELECT * FROM Auteur WHERE id = ?";
         PreparedStatement stmt = DatabaseConnection.getInstance().prepareStatement(sql);
