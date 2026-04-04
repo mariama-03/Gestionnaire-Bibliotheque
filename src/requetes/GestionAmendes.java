@@ -7,6 +7,7 @@ import java.time.LocalDate;
 import models.Amende;
 import models.Caisse;
 import models.Transaction;
+import models.Membre;
 
 public class GestionAmendes {
     public static Amende genererAmende(int empruntId, int joursRetard)throws SQLException{
