@@ -29,11 +29,11 @@ public class ExemplaireDB {
         System.out.println("Exemplaire enregistre avec succes!");
     }
  
-    public static List<Exemplaire> findByLivre(int idlivre) throws SQLException {
+    public static List<Exemplaire> findByLivre(int id_livre) throws SQLException {
         String sql = "SELECT * FROM Exemplaire WHERE livre_id = ?";
  
         PreparedStatement stmt = DatabaseConnection.getInstance().prepareStatement(sql);
-        stmt.setInt(1, idlivre);
+        stmt.setInt(1, id_livre);
  
         ResultSet rs = stmt.executeQuery();
  
@@ -42,7 +42,6 @@ public class ExemplaireDB {
         while (rs.next()) {
             int idex = rs.getInt("id");
             EnumEtatlivre etatex = EnumEtatlivre.valueOf(rs.getString("etat"));
-            // CORRECTION : annexeid -> annexe_id et idLivre -> livre_id
             int annexeidex = rs.getInt("annexe_id");
             int idlivreex = rs.getInt("livre_id");
  
@@ -51,11 +50,11 @@ public class ExemplaireDB {
         return liste;
     }
  
-    public static List<Exemplaire> findDisponible(int idLivre) throws SQLException {
+    public static List<Exemplaire> findDisponible(int id_Livre) throws SQLException {
         String sql = "SELECT * FROM Exemplaire WHERE livre_id = ? AND etat = 'DISPONIBLE'";
  
         PreparedStatement stmt = DatabaseConnection.getInstance().prepareStatement(sql);
-        stmt.setInt(1, idLivre);
+        stmt.setInt(1, id_Livre);
  
         ResultSet rs = stmt.executeQuery();
  
@@ -64,7 +63,6 @@ public class ExemplaireDB {
         while (rs.next()) {
             int idex = rs.getInt("id");
             EnumEtatlivre etatex = EnumEtatlivre.valueOf(rs.getString("etat"));
-            // CORRECTION : annexeid -> annexe_id et idLivre -> livre_id
             int annexeidex = rs.getInt("annexe_id");
             int idLivreex = rs.getInt("livre_id");
  
@@ -73,11 +71,11 @@ public class ExemplaireDB {
         return liste;
     }
  
-    public static int countByLivre(int idlivre) throws SQLException {
+    public static int countByLivre(int id_livre) throws SQLException {
         String sql = "SELECT COUNT(*) FROM Exemplaire WHERE livre_id = ?";
  
         PreparedStatement stmt = DatabaseConnection.getInstance().prepareStatement(sql);
-        stmt.setInt(1, idlivre);
+        stmt.setInt(1, id_livre);
  
         ResultSet rs = stmt.executeQuery();
         int total = 0;
@@ -89,26 +87,26 @@ public class ExemplaireDB {
         return total;
     }
  
-    public static void setEtat(int idexemplaire, EnumEtatlivre nouveletat) throws SQLException {
+    public static void setEtat(int id_exemplaire, EnumEtatlivre nouvel_etat) throws SQLException {
         String sql = "UPDATE Exemplaire SET etat = ?::enum_etat_livre WHERE id = ?";
  
         PreparedStatement stmt = DatabaseConnection.getInstance().prepareStatement(sql);
  
-        stmt.setString(1, nouveletat.name());
-        stmt.setInt(2, idexemplaire);
+        stmt.setString(1, nouvel_etat.name());
+        stmt.setInt(2, id_exemplaire);
         stmt.executeUpdate();
         stmt.close();
  
         System.out.println("Etat de l'exemplaire mis a jour avec succes!");
     }
  
-    public static void updateAnnexe(int idexemplaire, int annexeid) throws SQLException {
+    public static void updateAnnexe(int id_exemplaire, int annexe_id) throws SQLException {
         String sql = "UPDATE Exemplaire SET annexe_id = ? WHERE id = ?";
  
         PreparedStatement stmt = DatabaseConnection.getInstance().prepareStatement(sql);
  
-        stmt.setInt(1, annexeid);
-        stmt.setInt(2, idexemplaire);
+        stmt.setInt(1, annexe_id);
+        stmt.setInt(2, id_exemplaire);
  
         stmt.executeUpdate();
         stmt.close();
