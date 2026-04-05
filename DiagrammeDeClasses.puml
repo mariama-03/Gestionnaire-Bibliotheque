@@ -1,12 +1,23 @@
 @startuml DiagrammeDeClasses
+!pragma dotsize 8192
+
+skinparam linetype ortho
+skinparam DefaultFontSize 19
+skinparam classAttributeFontSize 14
+skinparam dpi 300
 
 skinparam classAttributeIconSize 0
 skinparam classFontName Arial
 skinparam classBackgroundColor #F0F0F0
 skinparam classBorderColor #333333
 
+skinparam ArrowFontSize 24
+skinparam ArrowFontColor #1a21e8
+skinparam ArrowFontStyle bold
 
-' CLASSES MODÈLES
+
+
+' CLASSES 
 
 
 class Livre {
@@ -77,14 +88,14 @@ class Membre {
     - prenom: String
     - nom: String
     - id: Integer
-    - soldeAmende: Double
+    - soldeAmende: real
     - empruntsEnCours: List<Emprunt>
     - dateInscription: Date
     ---
     + Membre(id: Integer, nom: String, prenom: String)
     + peutEmprunter(): boolean
-    + ajouterAmende(montant: Double): void
-    + payerAmende(montant: Double): void
+    + ajouterAmende(montant: real): void
+    + payerAmende(montant: real): void
     + getEmpruntsEnCours(): List<Emprunt>
     + getPrenom(): String
     + setPrenom(prenom: String): void
@@ -92,8 +103,8 @@ class Membre {
     + setNom(nom: String): void
     + getId(): Integer
     + setId(id: Integer): void
-    + getSoldeAmendes(): Double
-    + setSoldeAmendes(soldeAmendes: Double): void
+    + getSoldeAmendes(): real
+    + setSoldeAmendes(soldeAmendes: real): void
     + getDateInscription(): Date
     + setDateInscription(dateInscription: Date): void
     + setEmpruntEnCours(): void
@@ -104,9 +115,9 @@ class Emprunt {
     - id: Integer
     - membreId: Integer
     - exemplaireId: Integer
-    - DateEmprunt: Date
-    - DateRetourPrevue: Date
-    - DateRetourEffective: Date
+    - DateEmprunt: LocalDate
+    - DateRetourPrevue: LocalDate
+    - DateRetourEffective: LocalDate
     - statut: EnumStatutEmprunt
     - {static} NOMBRE_JOURS_EMPRUNT: Integer = 15
     ---
@@ -117,38 +128,38 @@ class Emprunt {
     + setMembreId(membreId: Integer): void
     + getExemplaireId(): Integer
     + setExemplaireId(exemplaireId: Integer): void
-    + getDateEmprunt(): Date
-    + setDateEmprunt(DateEmprunt: Date): void
-    + getDateRetourPrevue(): Date
-    + setDateRetourPrevue(DateRetourPrevue: Date): void
-    + getDateRetourEffective(): Date
-    + setDateRetourEffective(DateRetourEffective: Date): void
+    + getDateEmprunt(): LocalDate
+    + setDateEmprunt(DateEmprunt: LocalDate): void
+    + getDateRetourPrevue(): LocalDate
+    + setDateRetourPrevue(DateRetourPrevue: LocalDate): void
+    + getDateRetourEffective(): LocalDate
+    + setDateRetourEffective(DateRetourEffective: LocalDate): void
     + getStatut(): EnumStatutEmprunt
     + setStatut(statut: EnumStatutEmprunt): void
     + estEnRetard(): boolean
     + calculerJoursRetard(): Integer
-    + retour(DateRetour: Date): void
+    + retour(DateRetour: LocalDate): void
     + toString(): String
 }
 
 class Amende {
     - id: Integer
     - empruntId: Integer
-    - dateEmission: Date
+    - dateEmission: LocalDate
     - montant: real
     - statut: EnumStatutAmende
     - {static} TARIF_JOURNALIER: real = 250.0
     ---
-    + Amende(empruntId: Integer, dateEmission: Date, montant: real)
-    + Amende(id: Integer, empruntId: Integer, dateEmission: Date, montant: real, statut: EnumStatutAmende)
+    + Amende(empruntId: Integer, dateEmission: LocalDate, montant: real)
+    + Amende(id: Integer, empruntId: Integer, dateEmission: LocalDate, montant: real, statut: EnumStatutAmende)
     + getId(): Integer
     + getEmpruntId(): Integer
-    + getDateEmission(): Date
+    + getDateEmission(): LocalDate
     + getMontant(): real
     + getStatut(): EnumStatutAmende
     + setId(id: Integer): void
     + setEmpruntId(empruntId: Integer): void
-    + setDateEmission(dateEmission: Date): void
+    + setDateEmission(dateEmission: LocalDate): void
     + setMontant(montant: real): void
     + setStatut(statut: EnumStatutAmende): void
     + estPayee(): boolean
@@ -162,20 +173,20 @@ class Livraison {
     - vehiculeId: Integer
     - annexeDepartId: Integer
     - annexeArriveeId: Integer
-    - dateDepart: Date
-    - dateArrivee: Date
+    - dateDepart: LocalDate
+    - dateArrivee: LocalDate
     - statut: EnumStatutLivraison
     ---
-    + Livraison(vehiculeId: Integer, annexeDepartId: Integer, annexeArriveeId: Integer, dateDepart: Date)
-    + Livraison(id: Integer, vehiculeId: Integer, annexeDepartId: Integer, annexeArriveeId: Integer, dateDepart: Date, statut: EnumStatutLivraison)
+    + Livraison(vehiculeId: Integer, annexeDepartId: Integer, annexeArriveeId: Integer, dateDepart: LocalDate)
+    + Livraison(id: Integer, vehiculeId: Integer, annexeDepartId: Integer, annexeArriveeId: Integer, dateDepart: LocalDate, statut: EnumStatutLivraison)
     + getId(): Integer
     + setId(id: Integer): void
     + getVehiculeId(): Integer
     + getAnnexeDepartId(): Integer
     + getAnnexeArriveeId(): Integer
-    + getDateDepart(): Date
-    + getDateArrivee(): Date
-    + setDateArrivee(d: Date): void
+    + getDateDepart(): LocalDate
+    + getDateArrivee(): LocalDate
+    + setDateArrivee(d: LocalDate): void
     + getStatut(): EnumStatutLivraison
     + setStatut(statut: EnumStatutLivraison): void
     + demarrer(): void
@@ -250,24 +261,24 @@ class Transaction {
     - caisseId: Integer
     - motifId: Integer
     - montant: real
-    - date: Date
+    - date: LocalDate
     - type: EnumTypeTransaction
     - description: String
     ---
-    + Transaction(caisseId: Integer, motifId: Integer, montant: real, date: Date, type: EnumTypeTransaction, description: String)
-    + Transaction(id: Integer, caisseId: Integer, motifId: Integer, montant: real, date: Date, type: EnumTypeTransaction, description: String)
+    + Transaction(caisseId: Integer, motifId: Integer, montant: real, date: LocalDate, type: EnumTypeTransaction, description: String)
+    + Transaction(id: Integer, caisseId: Integer, motifId: Integer, montant: real, date: LocalDate, type: EnumTypeTransaction, description: String)
     + getId(): Integer
     + getCaisseId(): Integer
     + getMotifId(): Integer
     + getMontant(): real
-    + getDate(): Date
+    + getDate(): LocalDate
     + getType(): EnumTypeTransaction
     + getDescription(): String
     + setId(id: Integer): void
     + setCaisseId(caisseId: Integer): void
     + setMotifId(motifId: Integer): void
     + setMontant(montant: real): void
-    + setDate(date: Date): void
+    + setDate(date: LocalDate): void
     + setType(type: EnumTypeTransaction): void
     + setDescription(description: String): void
     + toString(): String
@@ -300,17 +311,17 @@ class AlerteConservation {
     - capteurId: Integer
     - valeurMesuree: real
     - typeAlerte: String
-    - horodatage: Date
+    - horodatage: LocalDateTime
     - traitee: boolean
     ---
-    + AlerteConservation(id: Integer, capteurId: Integer, valeurMesuree: real, typeAlerte: String, horodatage: Date, traitee: boolean)
+    + AlerteConservation(id: Integer, capteurId: Integer, valeurMesuree: real, typeAlerte: String, horodatage: LocalDateTime, traitee: boolean)
     + AlerteConservation(capteurId: Integer, valeurMesuree: real, typeAlerte: String)
     + traiter(): void
     + getId(): Integer
     + getCapteurId(): Integer
     + getValeurMesuree(): real
     + getTypeAlerte(): String
-    + getHorodatage(): Date
+    + getHorodatage(): LocalDateTime
     + isTraitee(): boolean
     + setId(id: Integer): void
     + setTraitee(traitee: boolean): void
@@ -318,13 +329,14 @@ class AlerteConservation {
 }
 
 
+
 ' ÉNUMÉRATIONS
+
 
 enum EnumEtatLivre {
     DISPONIBLE
     EMPRUNTE
-    ENREPARATION
-    REFERENCE
+    ENDOMMAGE
 }
 
 enum EnumStatutEmprunt {
@@ -339,6 +351,7 @@ enum EnumStatutAmende {
 
 enum EnumEtatVoiture {
     DISPONIBLE
+    EN_PANNE
     INDISPONIBLE
 }
 
@@ -348,67 +361,58 @@ enum EnumStatutLivraison {
 }
 
 enum EnumEtatReception {
-    BON_ETAT
+    BON
     ENDOMMAGE
 }
 
 enum EnumTypeTransaction {
-    DEPOT
-    RETRAIT
+    AMENDE
+    COTISATION
+    INSCRIPTION
 }
 
-class DataType <<(D, orchid)>> {
-	    Date
+class Date <<(D, orchid)>> {
 }
 
-' ============================================
+class LocalDate <<(D, orchid)>> {
+}
+
+class LocalDateTime <<(D, orchid)>> {
+}
+
 ' RELATIONS
-' ============================================
 
-' Relation Livre -> Auteur (un livre a plusieurs auteurs)
-Livre "*" -- "1" Auteur : a pour auteur
 
-' Relation Livre -> Exemplaire (un livre a plusieurs exemplaires)
+Livre "*" -- "*" Auteur : est auteur
+
 Livre "1" -- "*" Exemplaire : contient
 
-' Relation Exemplaire -> Annexe (un exemplaire est dans une annexe)
 Exemplaire "*" -- "1" Annexe : situéDans
 
-' Relation Exemplaire -> Emprunt (un exemplaire peut être emprunté)
 Exemplaire "1" -- "*" Emprunt : objet de
 
-' Relation Membre -> Emprunt (un membre fait des emprunts)
 Membre "1" -- "*" Emprunt : effectue
 
-' Relation Emprunt -> Amende (un emprunt peut générer une amende)
 Emprunt "1" -- "0..1" Amende : génère
 
-' Relation Membre -> Amende (un membre reçoit des amendes)
 Membre "1" -- "*" Amende : reçoit
 
-' Relation Vehicule -> Livraison (un véhicule effectue des livraisons)
-Vehicule "1" -- "*" Livraison : effectue
+Transaction "0..1" -- "0..1" Amende : liée à
 
-' Relation Annexe -> Livraison (une livraison part d'une annexe)
-Annexe "1" -- "*" Livraison : départ
-
-' Relation Annexe -> Livraison (une livraison arrive à une annexe)
-Annexe "1" -- "*" Livraison : arrivée
-
-' Relation Livraison -> LivraisonExemplaire (une livraison contient plusieurs exemplaires)
-Livraison "1" -- "*" LivraisonExemplaire : contient
-
-' Relation LivraisonExemplaire -> Exemplaire
-LivraisonExemplaire "*" -- "1" Exemplaire : porte
-
-' Relation Caisse -> Transaction (une caisse effectue des transactions)
 Caisse "1" -- "*" Transaction : effectue
 
-' Relation CapteurEnvironnement -> Annexe (un capteur est dans une annexe)
+Vehicule "1" -- "*" Livraison : effectue
+
+Annexe "1" -- "*" Livraison : départ
+
+Annexe "1" -- "*" Livraison : arrivée
+
+Livraison "1" -- "*" LivraisonExemplaire : contient
+
+LivraisonExemplaire "*" -- "1" Exemplaire : porte
+
 CapteurEnvironnement "*" -- "1" Annexe : surveille
 
-' Relation CapteurEnvironnement -> AlerteConservation (un capteur génère des alertes)
 CapteurEnvironnement "1" -- "*" AlerteConservation : déclenche
-
 
 @enduml

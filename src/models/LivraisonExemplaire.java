@@ -27,7 +27,7 @@ public class LivraisonExemplaire {
     public EnumEtatReception getEtatReception() { return etatReception; }
     public void setEtatReception(EnumEtatReception e) { this.etatReception = e; }
 
-    public void marquerRecu()       { this.etatReception = EnumEtatReception.BON_ETAT; }
+    public void marquerRecu()       { this.etatReception = EnumEtatReception.BON; }
     public void marquerEndommage()  { this.etatReception = EnumEtatReception.ENDOMMAGE; }
 
     @Override
