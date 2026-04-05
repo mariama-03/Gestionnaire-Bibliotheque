@@ -2,10 +2,11 @@ package requetes;
 
 import config.DatabaseConnection;
 import models.LivraisonExemplaire;
-
+import models.*;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.Statement;
 
 public class LivraisonExemplaireDB {
 
@@ -37,12 +38,18 @@ public class LivraisonExemplaireDB {
 
             // Ajouter l'exemplaire
             String sql = "INSERT INTO livraison_exemplaire (livraison_id, exemplaire_id, etat_reception) VALUES (?, ?, ?)";
-            PreparedStatement ps = conn.prepareStatement(sql);
+            PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
             ps.setInt(1, le.getLivraisonId());
             ps.setInt(2, le.getExemplaireId());
             ps.setString(3, le.getEtatReception().name());
             ps.executeUpdate();
 
+             ResultSet Keys = ps.getGeneratedKeys();
+            if (Keys.next()) {
+                int idgenere = Keys.getInt(1);
+                le.setId(idgenere);
+            }
+    
         } catch (Exception e) {
             System.out.println("Erreur ajouterExemplaire : " + e.getMessage());
         }

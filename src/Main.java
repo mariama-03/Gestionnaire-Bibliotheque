@@ -1,4 +1,7 @@
 import config.DatabaseConnection;
+import java.time.LocalDate;
+import models.Livraison;
+import requetes.*;
 public class Main {
     
     public static void main(String[] args){
@@ -190,6 +193,96 @@ public class Main {
 
         
         // Tests DE M4
+            // 4.1 AnnexeDB et VehiculeDB
+                // Liste de toytes les annexes
+                // System.out.println(AnnexeDB.findAll());
+
+                // Lire une anexe par id
+                // System.out.println(AnnexeDB.findById(1));
+
+                // Exemplaires disponibles
+                // System.out.println(AnnexeDB.getExemplairesDisponibles(1));
+
+                // Liste de tous les véhicules
+                // System.out.println(VehiculeDB.findAll());
+
+                // Vehicules disponibles
+                // System.out.println(VehiculeDB.findDisponibles());
+
+                // Changer état véhicule
+                // VehiculeDB.setEtat(1, EnumEtatVoiture.INDISPONIBLE);
+
+            // 4.2 LivraisonDB et LivraisonExemplaireDB
+                // Créer un livraison
+                LivraisonDB.save(new Livraison(0, 1, 2, 3, LocalDate.now()));
+
+                // démarrer une livraison
+                // LivraisonDB.demarrer(5);
+
+                // Dépasser la capacite
+                // LivraisonExemplaire le = new LivraisonExemplaire(0, 5, 9);
+                // LivraisonExemplaireDB.ajouterExemplaire(le);
+
+                // LivraisonExemplaireDB.marquerRecu(le.getId());
+
+
+
+
+
+        // Tests de M5
+            // 5.1 CapteurDB
+                // Lister tous les capteurs
+                // System.out.println("=== Capteurs en base ===");
+                // List<CapteurEnvironnement> capteurs = CapteurDB.findAll();
+                // for (CapteurEnvironnement c : capteurs) System.out.println("  " + c);
+
+                
+                // Capteurs d'une annexe
+                //  System.out.println(CapteurDB.findByAnnexe(1));
+
+                //  Simuler mesure hors limite
+                // System.out.println("\n=== Simulation mesure hors limite ===");
+                // CapteurEnvironnement capteur = capteurs.get(0);
+                // capteur.mesurer(capteur.getSeuilMax() + 5.0);
+                // CapteurDB.updateValeur(capteur.getId(), capteur.getValeurActuelle());
+                // System.out.println("  Capteur mis à jour : " + capteur);
+                
+                // Détecter hors limite
+                // System.out.println("  Hors limite ? " + capteur.estHorsLimite());
+                
+                // Obtenir type alerte
+                // System.out.println("  Type d'alerte    : " + capteur.getTypeAlerte());
+
+                // Liste capteurs hors limites
+                // List<CapteurEnvironnement> capteursHL = CapteurDB.findHorsLimite();
+                // for (CapteurEnvironnement c : capteursHL) System.out.println("  " + c);
+
+                // Ajouter un capteur
+                // CapteurDB.insert(2, "HUMIDITE", 2.1, 1.7, 4.3);
+
+                // Supprimer un capteur
+                // CapteurDB.delete(9);
+
+            // 5.2 Alerte DB
+                // Générer une alerte
+                // AlerteDB.save(new AlerteConservation(10,    120, "HUMIDITE ELEVEE"));
+
+
+                // Liste des alertes
+                // List<AlerteConservation> alertes = AlerteDB.findAll();
+                // for (AlerteConservation a : alertes) System.out.println("  " + a);
+
+                // Aletres non traitées
+                // List<AlerteConservation> alertesNT = AlerteDB.findNonTraitees();
+                // for (AlerteConservation a : alertesNT) System.out.println("  " + a);
+
+                // Traiter une alerte
+                // AlerteConservation alerte = alertesNT.get(0);
+                // AlerteDB.traiter(alerte.getId());
+                // alerte.traiter();
+                
+
+
 
         } 
         

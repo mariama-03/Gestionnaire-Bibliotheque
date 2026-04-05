@@ -98,7 +98,8 @@ CREATE TABLE annexe (
 CREATE TABLE vehicule (
     id              SERIAL            PRIMARY KEY,
     immatriculation VARCHAR(20)       NOT NULL UNIQUE,
-    etat            enum_etat_voiture NOT NULL DEFAULT 'DISPONIBLE'
+    etat            enum_etat_voiture NOT NULL DEFAULT 'DISPONIBLE',
+    capacite        INTEGER           NOT NULL DEFAULT 100
 );
  
 CREATE TABLE auteur (

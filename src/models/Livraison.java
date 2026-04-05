@@ -10,26 +10,28 @@ public class Livraison {
     private int annexeDepartId;
     private int annexeArriveeId;
     private LocalDate dateDepart;
-    private LocalDate dateRetourPrevue;
+    private LocalDate dateArrivee;
     private EnumStatutLivraison statut;
 
     // Constructeur
-    public Livraison(int id, int vehiculeId, int annexeDepartId, int annexeArriveeId, LocalDate dateRetourPrevue) {
+    public Livraison(int id, int vehiculeId, int annexeDepartId, int annexeArriveeId, LocalDate dateDepart) {
         this.id = id;
         this.vehiculeId = vehiculeId;
         this.annexeDepartId = annexeDepartId;
         this.annexeArriveeId = annexeArriveeId;
-        this.dateRetourPrevue = dateRetourPrevue;
+        this.dateDepart = dateDepart;
         this.statut = EnumStatutLivraison.EN_COURS;
     }
 
     // Getters
     public int getId() { return id; }
+    public void setId(int id){  this.id = id; }
     public int getVehiculeId() { return vehiculeId; }
     public int getAnnexeDepartId() { return annexeDepartId; }
     public int getAnnexeArriveeId() { return annexeArriveeId; }
     public LocalDate getDateDepart() { return dateDepart; }
-    public LocalDate getDateRetourPrevue() { return dateRetourPrevue; }
+    public LocalDate getDateArrivee() { return dateArrivee; }
+    public void setDateArrivee(LocalDate d) { this.dateArrivee = d; }
     public EnumStatutLivraison getStatut() { return statut; }
 
     // Méthodes
@@ -40,19 +42,21 @@ public class Livraison {
 
     public void finaliser() {
         this.statut = EnumStatutLivraison.TERMINEE;
+        this.dateArrivee = LocalDate.now();
     }
 
     public boolean estEnRetard() {
-        return LocalDate.now().isAfter(dateRetourPrevue)
-               && statut != EnumStatutLivraison.TERMINEE;
-    }
-
+        return dateArrivee != null && LocalDate.now().isAfter(dateArrivee)
+           && statut != EnumStatutLivraison.TERMINEE;
+}
     @Override
     public String toString() {
         return "Livraison [id=" + id
                 + ", vehiculeId=" + vehiculeId
                 + ", annexeDepartId=" + annexeDepartId
                 + ", annexeArriveeId=" + annexeArriveeId
+                + ", dateDepart = " + dateDepart
+                + ", dateArrivee = " + dateArrivee
                 + ", statut=" + statut + "]";
     }
 }

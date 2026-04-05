@@ -2,13 +2,12 @@ package requetes;
 
 import config.DatabaseConnection;
 import enums.EnumEtatVoiture;
-import models.Vehicule;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
+import models.Vehicule;
 
 public class VehiculeDB {
 
@@ -73,7 +72,7 @@ public class VehiculeDB {
 
     // Changer l'état d'un véhicule
     public static void setEtat(int id, EnumEtatVoiture etat) {
-        String sql = "UPDATE vehicule SET etat = ? WHERE id = ?";
+        String sql = "UPDATE vehicule SET etat = ?::enum_etat_voiture WHERE id = ?";
         try {
             Connection conn = DatabaseConnection.getInstance();
             PreparedStatement ps = conn.prepareStatement(sql);

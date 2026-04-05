@@ -19,6 +19,7 @@ public class LivraisonExemplaire {
 
     // Getters
     public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
     public int getLivraisonId() { return livraisonId; }
     public int getExemplaireId() { return exemplaireId; }
     public EnumEtatReception getEtatReception() { return etatReception; }

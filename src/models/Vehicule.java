@@ -38,6 +38,6 @@ public class Vehicule {
 
     @Override
     public String toString() {
-        return "Vehicule [id=" + id + ", immatriculation=" + immatriculation + ", etat=" + etat + "]";
+        return "Vehicule [id=" + id + ", immatriculation=" + immatriculation + ", etat=" + etat + ",  capacite = " + capacite + "]";
     }
 }
