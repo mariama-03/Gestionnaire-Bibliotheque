@@ -1,0 +1,414 @@
+@startuml DiagrammeDeClasses
+
+skinparam classAttributeIconSize 0
+skinparam classFontName Arial
+skinparam classBackgroundColor #F0F0F0
+skinparam classBorderColor #333333
+
+
+' CLASSES MODÈLES
+
+
+class Livre {
+    - id: Integer
+    - isbn: String
+    - titre: String
+    - genre: String
+    - anneePublication: Integer
+    ---
+    + Livre(isbn: String, titre: String, genre: String, anneePublication: Integer)
+    + Livre(id: Integer, isbn: String, titre: String, genre: String, anneePublication: Integer)
+    + getId(): Integer
+    + setId(id: Integer): void
+    + getAnneePublication(): Integer
+    + setAnneePublication(anneePublication: Integer): void
+    + getIsbn(): String
+    + setIsbn(isbn: String): void
+    + getTitre(): String
+    + setTitre(titre: String): void
+    + getGenre(): String
+    + setGenre(genre: String): void
+    + getNombreExemplaires(): Integer
+    + toString(): String
+}
+
+class Exemplaire {
+    - id: Integer
+    - etat: EnumEtatLivre
+    - idlivre: Integer
+    - annexeid: Integer
+    ---
+    + Exemplaire(id: Integer, etat: EnumEtatLivre, idlivre: Integer, annexeid: Integer)
+    + Exemplaire(etat: EnumEtatLivre, idlivre: Integer, annexeid: Integer)
+    + getId(): Integer
+    + setId(id: Integer): void
+    + getEtat(): EnumEtatLivre
+    + getIdLivre(): Integer
+    + getAnnexeid(): Integer
+    + setAnnexeid(annexeid: Integer): void
+    + estDisponible(): boolean
+    + setEtat(nouveletat: EnumEtatLivre): void
+    + toString(): String
+}
+
+class Auteur {
+    - id: Integer
+    - nom: String
+    - prenom: String
+    - nationalite: String
+    - biographie: String
+    ---
+    + Auteur(id: Integer, nom: String, prenom: String, nationalite: String, biographie: String)
+    + Auteur(nom: String, prenom: String, nationalite: String, biographie: String)
+    + getId(): Integer
+    + setId(id: Integer): void
+    + getNom(): String
+    + setNom(nom: String): void
+    + getPrenom(): String
+    + setPrenom(prenom: String): void
+    + getNationalite(): String
+    + setNationalite(nationalite: String): void
+    + getBiographie(): String
+    + setBiographie(biographie: String): void
+    + toString(): String
+}
+
+class Membre {
+    - prenom: String
+    - nom: String
+    - id: Integer
+    - soldeAmende: Double
+    - empruntsEnCours: List<Emprunt>
+    - dateInscription: Date
+    ---
+    + Membre(id: Integer, nom: String, prenom: String)
+    + peutEmprunter(): boolean
+    + ajouterAmende(montant: Double): void
+    + payerAmende(montant: Double): void
+    + getEmpruntsEnCours(): List<Emprunt>
+    + getPrenom(): String
+    + setPrenom(prenom: String): void
+    + getNom(): String
+    + setNom(nom: String): void
+    + getId(): Integer
+    + setId(id: Integer): void
+    + getSoldeAmendes(): Double
+    + setSoldeAmendes(soldeAmendes: Double): void
+    + getDateInscription(): Date
+    + setDateInscription(dateInscription: Date): void
+    + setEmpruntEnCours(): void
+    + toString(): String
+}
+
+class Emprunt {
+    - id: Integer
+    - membreId: Integer
+    - exemplaireId: Integer
+    - DateEmprunt: Date
+    - DateRetourPrevue: Date
+    - DateRetourEffective: Date
+    - statut: EnumStatutEmprunt
+    - {static} NOMBRE_JOURS_EMPRUNT: Integer = 15
+    ---
+    + Emprunt(id: Integer, membreId: Integer, exemplaireId: Integer)
+    + getId(): Integer
+    + setId(id: Integer): void
+    + getMembreId(): Integer
+    + setMembreId(membreId: Integer): void
+    + getExemplaireId(): Integer
+    + setExemplaireId(exemplaireId: Integer): void
+    + getDateEmprunt(): Date
+    + setDateEmprunt(DateEmprunt: Date): void
+    + getDateRetourPrevue(): Date
+    + setDateRetourPrevue(DateRetourPrevue: Date): void
+    + getDateRetourEffective(): Date
+    + setDateRetourEffective(DateRetourEffective: Date): void
+    + getStatut(): EnumStatutEmprunt
+    + setStatut(statut: EnumStatutEmprunt): void
+    + estEnRetard(): boolean
+    + calculerJoursRetard(): Integer
+    + retour(DateRetour: Date): void
+    + toString(): String
+}
+
+class Amende {
+    - id: Integer
+    - empruntId: Integer
+    - dateEmission: Date
+    - montant: real
+    - statut: EnumStatutAmende
+    - {static} TARIF_JOURNALIER: real = 250.0
+    ---
+    + Amende(empruntId: Integer, dateEmission: Date, montant: real)
+    + Amende(id: Integer, empruntId: Integer, dateEmission: Date, montant: real, statut: EnumStatutAmende)
+    + getId(): Integer
+    + getEmpruntId(): Integer
+    + getDateEmission(): Date
+    + getMontant(): real
+    + getStatut(): EnumStatutAmende
+    + setId(id: Integer): void
+    + setEmpruntId(empruntId: Integer): void
+    + setDateEmission(dateEmission: Date): void
+    + setMontant(montant: real): void
+    + setStatut(statut: EnumStatutAmende): void
+    + estPayee(): boolean
+    + payer(): void
+    + {static} calculerMontant(nombreJoursRetard: Integer): real
+    + toString(): String
+}
+
+class Livraison {
+    - id: Integer
+    - vehiculeId: Integer
+    - annexeDepartId: Integer
+    - annexeArriveeId: Integer
+    - dateDepart: Date
+    - dateArrivee: Date
+    - statut: EnumStatutLivraison
+    ---
+    + Livraison(vehiculeId: Integer, annexeDepartId: Integer, annexeArriveeId: Integer, dateDepart: Date)
+    + Livraison(id: Integer, vehiculeId: Integer, annexeDepartId: Integer, annexeArriveeId: Integer, dateDepart: Date, statut: EnumStatutLivraison)
+    + getId(): Integer
+    + setId(id: Integer): void
+    + getVehiculeId(): Integer
+    + getAnnexeDepartId(): Integer
+    + getAnnexeArriveeId(): Integer
+    + getDateDepart(): Date
+    + getDateArrivee(): Date
+    + setDateArrivee(d: Date): void
+    + getStatut(): EnumStatutLivraison
+    + setStatut(statut: EnumStatutLivraison): void
+    + demarrer(): void
+    + finaliser(): void
+    + estEnRetard(): boolean
+    + toString(): String
+}
+
+class LivraisonExemplaire {
+    - livraisonId: Integer
+    - exemplaireId: Integer
+    - etatReception: EnumEtatReception
+    ---
+    + LivraisonExemplaire(livraisonId: Integer, exemplaireId: Integer)
+    + LivraisonExemplaire(livraisonId: Integer, exemplaireId: Integer, etatReception: EnumEtatReception)
+    + getLivraisonId(): Integer
+    + getExemplaireId(): Integer
+    + getEtatReception(): EnumEtatReception
+    + setEtatReception(e: EnumEtatReception): void
+    + marquerRecu(): void
+    + marquerEndommage(): void
+    + toString(): String
+}
+
+class Annexe {
+    - id: Integer
+    - nom: String
+    - adresse: String
+    ---
+    + Annexe(id: Integer, nom: String, adresse: String)
+    + getId(): Integer
+    + getNom(): String
+    + getAdresse(): String
+    + getExemplairesDisponibles(nbDisponibles: Integer): Integer
+    + getNombreExemplaires(total: Integer): Integer
+    + toString(): String
+}
+
+class Vehicule {
+    - id: Integer
+    - immatriculation: String
+    - capacite: Integer
+    - etat: EnumEtatVoiture
+    ---
+    + Vehicule(id: Integer, immatriculation: String, capacite: Integer)
+    + getId(): Integer
+    + getImmatriculation(): String
+    + getCapacite(): Integer
+    + getEtat(): EnumEtatVoiture
+    + setEtat(etat: EnumEtatVoiture): void
+    + estDisponible(): boolean
+    + depart(): void
+    + arrivee(): void
+    + toString(): String
+}
+
+class Caisse {
+    - id: Integer
+    - solde: real
+    ---
+    + Caisse(id: Integer, solde: real)
+    + getId(): Integer
+    + getSolde(): real
+    + setId(id: Integer): void
+    + setSolde(solde: real): void
+    + encaisser(montant: real): void
+    + toString(): String
+}
+
+class Transaction {
+    - id: Integer
+    - caisseId: Integer
+    - motifId: Integer
+    - montant: real
+    - date: Date
+    - type: EnumTypeTransaction
+    - description: String
+    ---
+    + Transaction(caisseId: Integer, motifId: Integer, montant: real, date: Date, type: EnumTypeTransaction, description: String)
+    + Transaction(id: Integer, caisseId: Integer, motifId: Integer, montant: real, date: Date, type: EnumTypeTransaction, description: String)
+    + getId(): Integer
+    + getCaisseId(): Integer
+    + getMotifId(): Integer
+    + getMontant(): real
+    + getDate(): Date
+    + getType(): EnumTypeTransaction
+    + getDescription(): String
+    + setId(id: Integer): void
+    + setCaisseId(caisseId: Integer): void
+    + setMotifId(motifId: Integer): void
+    + setMontant(montant: real): void
+    + setDate(date: Date): void
+    + setType(type: EnumTypeTransaction): void
+    + setDescription(description: String): void
+    + toString(): String
+}
+
+class CapteurEnvironnement {
+    - id: Integer
+    - annexeId: Integer
+    - type: String
+    - valeurActuelle: real
+    - seuilMin: real
+    - seuilMax: real
+    ---
+    + CapteurEnvironnement(id: Integer, annexeId: Integer, type: String, valeurActuelle: real, seuilMin: real, seuilMax: real)
+    + mesurer(nouvelleValeur: real): void
+    + estHorsLimite(): boolean
+    + getTypeAlerte(): String
+    + getId(): Integer
+    + getAnnexeId(): Integer
+    + getType(): String
+    + getValeurActuelle(): real
+    + getSeuilMin(): real
+    + getSeuilMax(): real
+    + setValeurActuelle(valeurActuelle: real): void
+    + toString(): String
+}
+
+class AlerteConservation {
+    - id: Integer
+    - capteurId: Integer
+    - valeurMesuree: real
+    - typeAlerte: String
+    - horodatage: Date
+    - traitee: boolean
+    ---
+    + AlerteConservation(id: Integer, capteurId: Integer, valeurMesuree: real, typeAlerte: String, horodatage: Date, traitee: boolean)
+    + AlerteConservation(capteurId: Integer, valeurMesuree: real, typeAlerte: String)
+    + traiter(): void
+    + getId(): Integer
+    + getCapteurId(): Integer
+    + getValeurMesuree(): real
+    + getTypeAlerte(): String
+    + getHorodatage(): Date
+    + isTraitee(): boolean
+    + setId(id: Integer): void
+    + setTraitee(traitee: boolean): void
+    + toString(): String
+}
+
+
+' ÉNUMÉRATIONS
+
+enum EnumEtatLivre {
+    DISPONIBLE
+    EMPRUNTE
+    ENREPARATION
+    REFERENCE
+}
+
+enum EnumStatutEmprunt {
+    EN_COURS
+    TERMINE
+}
+
+enum EnumStatutAmende {
+    NON_PAYEE
+    PAYEE
+}
+
+enum EnumEtatVoiture {
+    DISPONIBLE
+    INDISPONIBLE
+}
+
+enum EnumStatutLivraison {
+    EN_COURS
+    TERMINEE
+}
+
+enum EnumEtatReception {
+    BON_ETAT
+    ENDOMMAGE
+}
+
+enum EnumTypeTransaction {
+    DEPOT
+    RETRAIT
+}
+
+class DataType <<(D, orchid)>> {
+	    Date
+}
+
+' ============================================
+' RELATIONS
+' ============================================
+
+' Relation Livre -> Auteur (un livre a plusieurs auteurs)
+Livre "*" -- "1" Auteur : a pour auteur
+
+' Relation Livre -> Exemplaire (un livre a plusieurs exemplaires)
+Livre "1" -- "*" Exemplaire : contient
+
+' Relation Exemplaire -> Annexe (un exemplaire est dans une annexe)
+Exemplaire "*" -- "1" Annexe : situéDans
+
+' Relation Exemplaire -> Emprunt (un exemplaire peut être emprunté)
+Exemplaire "1" -- "*" Emprunt : objet de
+
+' Relation Membre -> Emprunt (un membre fait des emprunts)
+Membre "1" -- "*" Emprunt : effectue
+
+' Relation Emprunt -> Amende (un emprunt peut générer une amende)
+Emprunt "1" -- "0..1" Amende : génère
+
+' Relation Membre -> Amende (un membre reçoit des amendes)
+Membre "1" -- "*" Amende : reçoit
+
+' Relation Vehicule -> Livraison (un véhicule effectue des livraisons)
+Vehicule "1" -- "*" Livraison : effectue
+
+' Relation Annexe -> Livraison (une livraison part d'une annexe)
+Annexe "1" -- "*" Livraison : départ
+
+' Relation Annexe -> Livraison (une livraison arrive à une annexe)
+Annexe "1" -- "*" Livraison : arrivée
+
+' Relation Livraison -> LivraisonExemplaire (une livraison contient plusieurs exemplaires)
+Livraison "1" -- "*" LivraisonExemplaire : contient
+
+' Relation LivraisonExemplaire -> Exemplaire
+LivraisonExemplaire "*" -- "1" Exemplaire : porte
+
+' Relation Caisse -> Transaction (une caisse effectue des transactions)
+Caisse "1" -- "*" Transaction : effectue
+
+' Relation CapteurEnvironnement -> Annexe (un capteur est dans une annexe)
+CapteurEnvironnement "*" -- "1" Annexe : surveille
+
+' Relation CapteurEnvironnement -> AlerteConservation (un capteur génère des alertes)
+CapteurEnvironnement "1" -- "*" AlerteConservation : déclenche
+
+
+@enduml

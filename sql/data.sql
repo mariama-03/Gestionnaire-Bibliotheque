@@ -8,7 +8,7 @@ INSERT INTO annexe (nom, adresse) VALUES
 
 
 -- VEHICULES
-INSERT INTO vehicule (immatriculation, etat) VALUES
+INSERT INTO vehicule (immatriculation, etat, capacite) VALUES
     ('DK-4521-A', 'DISPONIBLE', 200),
     ('DK-8834-B', 'EN_PANNE', 200),
     ('DK-1103-C', 'DISPONIBLE', 150),
