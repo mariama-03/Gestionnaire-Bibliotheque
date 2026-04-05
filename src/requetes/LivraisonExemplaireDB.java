@@ -1,28 +1,25 @@
 package requetes;
 
 import config.DatabaseConnection;
+import java.sql.*;
 import models.LivraisonExemplaire;
-import models.*;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.Statement;
 
 public class LivraisonExemplaireDB {
 
-    // Ajouter un exemplaire à une livraison
     public static void ajouterExemplaire(LivraisonExemplaire le) {
-        String sqlCount = "SELECT COUNT(*) FROM livraison_exemplaire WHERE livraison_id = ?";
+        String sqlCount    = "SELECT COUNT(*) FROM livraison_exemplaire WHERE livraison_id = ?";
         String sqlCapacite = "SELECT v.capacite FROM vehicule v JOIN livraison l ON l.vehicule_id = v.id WHERE l.id = ?";
         try {
             Connection conn = DatabaseConnection.getInstance();
 
-            // Vérifier combien d'exemplaires sont déjà dans la livraison
+            // Compter les exemplaires déjà dans la livraison
             PreparedStatement psCount = conn.prepareStatement(sqlCount);
             psCount.setInt(1, le.getLivraisonId());
             ResultSet rsCount = psCount.executeQuery();
             rsCount.next();
             int nbExemplaires = rsCount.getInt(1);
+            rsCount.close();
+            psCount.close();
 
             // Récupérer la capacité du véhicule
             PreparedStatement psCap = conn.prepareStatement(sqlCapacite);
@@ -30,52 +27,60 @@ public class LivraisonExemplaireDB {
             ResultSet rsCap = psCap.executeQuery();
             rsCap.next();
             int capacite = rsCap.getInt(1);
+            rsCap.close();
+            psCap.close();
 
             // Bloquer si capacité dépassée
             if (nbExemplaires >= capacite) {
-                throw new Exception("Capacité du véhicule dépassée !");
+                throw new Exception("Capacite du vehicule depassee !");
             }
 
-            // Ajouter l'exemplaire
-            String sql = "INSERT INTO livraison_exemplaire (livraison_id, exemplaire_id, etat_reception) VALUES (?, ?, ?)";
-            PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+            // Insérer l'exemplaire — pas de RETURN_GENERATED_KEYS (clé composite)
+            String sql = "INSERT INTO livraison_exemplaire (livraison_id, exemplaire_id, etat_reception) "
+                       + "VALUES (?, ?, ?::enum_etat_reception)";
+            PreparedStatement ps = conn.prepareStatement(sql);
             ps.setInt(1, le.getLivraisonId());
             ps.setInt(2, le.getExemplaireId());
-            ps.setString(3, le.getEtatReception().name());
-            ps.executeUpdate();
-
-             ResultSet Keys = ps.getGeneratedKeys();
-            if (Keys.next()) {
-                int idgenere = Keys.getInt(1);
-                le.setId(idgenere);
+            // etat_reception peut être null pendant le transport
+            if (le.getEtatReception() != null) {
+                ps.setString(3, le.getEtatReception().name());
+            } else {
+                ps.setNull(3, Types.OTHER);
             }
-    
+            ps.executeUpdate();
+            ps.close();
+
         } catch (Exception e) {
             System.out.println("Erreur ajouterExemplaire : " + e.getMessage());
         }
     }
 
-    // Marquer un exemplaire comme reçu → mettre etat_reception à BON_ETAT
-    public static void marquerRecu(int id) {
-        String sql = "UPDATE livraison_exemplaire SET etat_reception = 'BON_ETAT' WHERE id = ?";
+    // Clé primaire composite → on passe les deux ids
+    public static void marquerRecu(int livraisonId, int exemplaireId) {
+        String sql = "UPDATE livraison_exemplaire SET etat_reception = 'BON'::enum_etat_reception "
+                   + "WHERE livraison_id = ? AND exemplaire_id = ?";
         try {
             Connection conn = DatabaseConnection.getInstance();
             PreparedStatement ps = conn.prepareStatement(sql);
-            ps.setInt(1, id);
+            ps.setInt(1, livraisonId);
+            ps.setInt(2, exemplaireId);
             ps.executeUpdate();
+            ps.close();
         } catch (Exception e) {
             System.out.println("Erreur marquerRecu : " + e.getMessage());
         }
     }
 
-    // Marquer un exemplaire comme endommagé
-    public static void marquerEndommage(int id) {
-        String sql = "UPDATE livraison_exemplaire SET etat_reception = 'ENDOMMAGE' WHERE id = ?";
+    public static void marquerEndommage(int livraisonId, int exemplaireId) {
+        String sql = "UPDATE livraison_exemplaire SET etat_reception = 'ENDOMMAGE'::enum_etat_reception "
+                   + "WHERE livraison_id = ? AND exemplaire_id = ?";
         try {
             Connection conn = DatabaseConnection.getInstance();
             PreparedStatement ps = conn.prepareStatement(sql);
-            ps.setInt(1, id);
+            ps.setInt(1, livraisonId);
+            ps.setInt(2, exemplaireId);
             ps.executeUpdate();
+            ps.close();
         } catch (Exception e) {
             System.out.println("Erreur marquerEndommage : " + e.getMessage());
         }

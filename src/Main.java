@@ -1,6 +1,4 @@
 import config.DatabaseConnection;
-import java.time.LocalDate;
-import models.Livraison;
 import requetes.*;
 public class Main {
     
@@ -214,18 +212,27 @@ public class Main {
 
             // 4.2 LivraisonDB et LivraisonExemplaireDB
                 // Créer un livraison
-                LivraisonDB.save(new Livraison(0, 1, 2, 3, LocalDate.now()));
 
+                // LivraisonDB.save(new Livraison(1,2,3, LocalDate.now()));
                 // démarrer une livraison
                 // LivraisonDB.demarrer(5);
 
                 // Dépasser la capacite
-                // LivraisonExemplaire le = new LivraisonExemplaire(0, 5, 9);
+                // LivraisonExemplaire le = new LivraisonExemplaire(5,11);
                 // LivraisonExemplaireDB.ajouterExemplaire(le);
 
-                // LivraisonExemplaireDB.marquerRecu(le.getId());
+                // LivraisonExemplaireDB.marquerRecu(5,11);
+                
+                // Marquer endomage
+                // LivraisonExemplaireDB.marquerEndommage(5,11);
+
+                // finaliser livraison
+                // LivraisonDB.finaliser(5);
+                // ExemplaireDB.updateAnnexe(11, 3);
 
 
+                // Livraison par vehicule
+                System.out.println(LivraisonDB.findByVehicule(1));
 
 
 

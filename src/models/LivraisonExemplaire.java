@@ -4,40 +4,36 @@ import enums.EnumEtatReception;
 
 public class LivraisonExemplaire {
 
-    private int id;
     private int livraisonId;
     private int exemplaireId;
     private EnumEtatReception etatReception;
 
-    // Constructeur
-    public LivraisonExemplaire(int id, int livraisonId, int exemplaireId) {
-        this.id = id;
-        this.livraisonId = livraisonId;
+    // Constructeur pour un nouvel ajout (etat null = en transit)
+    public LivraisonExemplaire(int livraisonId, int exemplaireId) {
+        this.livraisonId  = livraisonId;
         this.exemplaireId = exemplaireId;
-        this.etatReception = EnumEtatReception.BON_ETAT;
+        this.etatReception = null;
     }
 
-    // Getters
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
-    public int getLivraisonId() { return livraisonId; }
-    public int getExemplaireId() { return exemplaireId; }
+    // Constructeur pour lecture depuis la base
+    public LivraisonExemplaire(int livraisonId, int exemplaireId, EnumEtatReception etatReception) {
+        this.livraisonId   = livraisonId;
+        this.exemplaireId  = exemplaireId;
+        this.etatReception = etatReception;
+    }
+
+    public int getLivraisonId()               { return livraisonId; }
+    public int getExemplaireId()              { return exemplaireId; }
     public EnumEtatReception getEtatReception() { return etatReception; }
+    public void setEtatReception(EnumEtatReception e) { this.etatReception = e; }
 
-    // Méthodes
-    public void marquerRecu() {
-        this.etatReception = EnumEtatReception.BON_ETAT;
-    }
-
-    public void marquerEndommage() {
-        this.etatReception = EnumEtatReception.ENDOMMAGE;
-    }
+    public void marquerRecu()       { this.etatReception = EnumEtatReception.BON_ETAT; }
+    public void marquerEndommage()  { this.etatReception = EnumEtatReception.ENDOMMAGE; }
 
     @Override
     public String toString() {
-        return "LivraisonExemplaire [id=" + id
-                + ", livraisonId=" + livraisonId
-                + ", exemplaireId=" + exemplaireId
-                + ", etatReception=" + etatReception + "]";
+        return "LivraisonExemplaire [livraisonId=" + livraisonId
+            + ", exemplaireId=" + exemplaireId
+            + ", etatReception=" + etatReception + "]";
     }
 }
