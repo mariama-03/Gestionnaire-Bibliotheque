@@ -1,10 +1,4 @@
 import config.DatabaseConnection;
-import enums.*;
-import java.sql.SQLException;
-import java.time.LocalDate;
-import java.util.Date;
-import models.*;
-import requetes.*;
 public class Main {
     
     public static void main(String[] args){
@@ -110,7 +104,7 @@ public class Main {
                 // System.out.println(membre.peutEmprunter());
 
                 // Mettre à jour le solde 
-                // MembreDB.updateSoldeAmendes(11, 1000.0);
+                // MembreDB.updateSoldeAmendes(11, 5000.0);
 
                 // Modifier le membre
                 // membre.setNom("Asuna");
@@ -119,7 +113,7 @@ public class Main {
 
             // 2.2. EmpruntDB
                 // Créer un emprunt valide
-                Emprunt emprunt = new Emprunt(11, 11, 27); 
+                // Emprunt emprunt = new Emprunt(11, 11, 27); 
                 // EmpruntDB.save(emprunt);
 
                 // Lister les emprunts d'un membre
@@ -142,14 +136,67 @@ public class Main {
                 // System.out.println(emprunt.calculerJoursRetard());
 
                 // retourner un exemplaire 
-                emprunt.retour(LocalDate.now());
-                EmpruntDB.retourner(11, new Date());
-                ExemplaireDB.setEtat(emprunt.getExemplaireId(), EnumEtatLivre.DISPONIBLE);
+                // emprunt.retour(LocalDate.now());
+                // EmpruntDB.retourner(11, new Date());
+                // ExemplaireDB.setEtat(emprunt.getExemplaireId(), EnumEtatLivre.DISPONIBLE);
+
+
+
+
+        // Tests de M3 Amendes
+            // 3.1 Génération d'amende
+                // Générer une amende valide
+                // GestionAmendes.genererAmende(12, 7);
+
+                // Générer une amende avec 0 jours de reard
+                // GestionAmendes.genererAmende(13, 0);
+
+                // Vérification en base
+                // System.out.println(AmendeDB.findByEmprunt(12));
+
+            // 3.2 Paiement amende
+                // Payerune amende non payee
+                // GestionAmendes.payerAmende(5,  1);
+                
+                // Payer une amende deja payee
+                // GestionAmendes.payerAmende(2,  1);
+                
+                // Payer avec amende Id invalide
+                // GestionAmendes.payerAmende(999,  1);
+
+                // Vérifier caisse
+                // System.out.println(CaisseDB.getSolde(1));
+
+                //  Vérifier solde membre
+                // System.out.println(MembreDB.findById(11).getSoldeAmendes());
+
+
+            // 3.3 Amende et transaction
+                // Liste de toutes les amendes
+                // AmendeDB.afficherAmendes(AmendeDB.findAll());
+                
+                // Liste amendes non payees
+                // AmendeDB.afficherAmendes(AmendeDB.findNonPayees());
+
+                // Chercher amende par emprunt
+                // System.out.println(AmendeDB.findByEmprunt(2));
+
+                // Historique des transactions
+                // CaisseDB.afficherHistorique();
+
+                // Filtre par type
+                // System.out.println(TransactionDB.findByType(EnumTypeTransaction.AMENDE));
+
+
+        
+        // Tests DE M4
+
         } 
         
-        catch (SQLException e) {
+        catch (Exception e) {
             System.out.println("Attention : " + e.getMessage());
-        }finally {
+        }
+        finally {
             DatabaseConnection.close();
         }
         

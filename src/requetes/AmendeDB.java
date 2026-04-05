@@ -35,6 +35,7 @@ public class AmendeDB {
         ids.close();
 
         stmt.close();
+        System.out.println("Amende enregistree avec succès!");
     }
 
     public static Amende findById(int id) throws SQLException{

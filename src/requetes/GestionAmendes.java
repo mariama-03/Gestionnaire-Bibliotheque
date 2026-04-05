@@ -27,7 +27,7 @@ public class GestionAmendes {
     }
 
 
-    public static void payerAmende(int amendeId, int membreId, int caisseId) throws SQLException{
+    public static void payerAmende(int amendeId, int caisseId) throws SQLException{
         Connection connection = DatabaseConnection.getInstance();
 
         connection.setAutoCommit(false);
@@ -57,14 +57,14 @@ public class GestionAmendes {
 
 
             // Mettre a jour le solde d'amendes du membre
-            Membre membre = MembreDB.findById(membreId);
+            Membre membre = MembreDB.findById(EmpruntDB.findById(amende.getEmpruntId()).getMembreId());
             if(membre == null){
-                throw new IllegalStateException("Le membre avec l'id" + membreId + "n'existe pas.");
+                throw new IllegalStateException("Le membre associé à cette amende n'existe pas.");
             } 
 
             double nouveauSolde = membre.getSoldeAmendes() - amende.getMontant();
 
-            MembreDB.updateSoldeAmendes(membreId, nouveauSolde);
+            MembreDB.updateSoldeAmendes(membre.getId(), nouveauSolde);
 
 
             //Créer et enregistrer la transaction 
